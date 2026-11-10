@@ -64,7 +64,7 @@ def resolve(text):
         raise LocationError(str(exc)) from exc
     if not found:
         raise LocationError(f"Could not find '{text}'. Try 'City, ST' or 'lat,lng'.")
-    lat, lng, label = found
+    lat, lng, label, calls = found
     if not _in_us(lat, lng):
         raise LocationError(f"'{text}' is outside the contiguous USA.")
-    return lat, lng, label, 1
+    return lat, lng, label, calls

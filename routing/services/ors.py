@@ -71,11 +71,12 @@ def get_route(start, end):
 
 
 def geocode(text):
-    """Free-text US address -> (lat, lng, label). Cached. One ORS call on a miss."""
+    """Free-text US address -> (lat, lng, label, api_calls) or None. Cached.
+    api_calls is 1 on a real ORS call and 0 when served from cache."""
     key = _cache_key("geocode", text.strip().lower())
     cached = cache.get(key)
     if cached:
-        return cached
+        return (*cached, 0)
 
     try:
         resp = requests.get(
@@ -95,4 +96,4 @@ def geocode(text):
     lng, lat = features[0]["geometry"]["coordinates"][:2]
     result = (lat, lng, features[0]["properties"].get("label", text))
     cache.set(key, result, settings.ROUTE_CACHE_SECONDS)
-    return result
+    return (*result, 1)

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -140,13 +141,16 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [],
 }
 
-# --- Cache: local memory is plenty for route caching in this project ---
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "fuelroute",
+# --- Cache: routes and geocodes survive restarts (file-based); tests use memory ---
+if "test" in sys.argv:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+            "LOCATION": str(BASE_DIR / ".cache"),
+        }
     }
-}
 
 # --- Fuel routing settings ---
 ORS_API_KEY = os.environ.get("ORS_API_KEY", "")
@@ -154,5 +158,7 @@ ORS_BASE_URL = "https://api.openrouteservice.org"
 VEHICLE_RANGE_MILES = 500
 VEHICLE_MPG = 10
 ROUTE_CACHE_SECONDS = 60 * 60 * 24
+ROUTE_CORRIDOR_MILES = 10   # max distance a station may sit from the route
 FUEL_DATA_CSV = BASE_DIR / "data" / "fuel-prices-for-be-assessment.csv"
 GEOCODE_CACHE_CSV = BASE_DIR / "data" / "geocoded_cities.csv"
+INITIAL_FILL_WINDOW_MILES = 100   # price of the first tank = cheapest station in this stretch
