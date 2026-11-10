@@ -162,3 +162,7 @@ ROUTE_CORRIDOR_MILES = 10   # max distance a station may sit from the route
 FUEL_DATA_CSV = BASE_DIR / "data" / "fuel-prices-for-be-assessment.csv"
 GEOCODE_CACHE_CSV = BASE_DIR / "data" / "geocoded_cities.csv"
 INITIAL_FILL_WINDOW_MILES = 100   # price of the first tank = cheapest station in this stretch
+
+# OpenStreetMap's tile servers reject requests that carry no Referer header.
+# Django's default ("same-origin") hides it from third parties, so send the origin.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
