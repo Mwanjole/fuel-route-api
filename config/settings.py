@@ -154,7 +154,9 @@ else:
 
 # --- Fuel routing settings ---
 ORS_API_KEY = os.environ.get("ORS_API_KEY", "")
-ORS_BASE_URL = "https://api.openrouteservice.org"
+# HeiGIT moved the API from api.openrouteservice.org (shut off Sept 2026) to api.heigit.org.
+ORS_BASE_URL = os.environ.get("ORS_BASE_URL", "https://api.heigit.org/openrouteservice")
+ORS_GEOCODE_URL = os.environ.get("ORS_GEOCODE_URL", "https://api.heigit.org/pelias/v1/search")
 VEHICLE_RANGE_MILES = 500
 VEHICLE_MPG = 10
 ROUTE_CACHE_SECONDS = 60 * 60 * 24

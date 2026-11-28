@@ -6,7 +6,8 @@ A Django REST API that takes a start and finish location in the USA and returns:
 * the cost-optimal places to fuel up along the route (vehicle range 500 miles), and
 * the total money spent on fuel (10 miles per gallon).
 
-Built with Django 6.1, Django REST Framework, SQLite and OpenRouteService (free tier).
+Built with Django 6.1, Django REST Framework, SQLite and OpenRouteService (free tier, via the
+`api.heigit.org` endpoints; the old `api.openrouteservice.org` URL has been shut down).
 
 ## Quick start
 

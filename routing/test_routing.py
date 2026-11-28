@@ -30,6 +30,7 @@ class RouteTests(TestCase):
         self.assertEqual((a["api_calls"], b["api_calls"]), (1, 0))
         self.assertAlmostEqual(a["distance_miles"], 1000.0, places=1)
         self.assertEqual(a["points"][0], (32.8, -96.8))      # (lat, lng) order
+        self.assertIn("api.heigit.org/openrouteservice/v2/directions", post.call_args.args[0])
         sent = post.call_args.kwargs["json"]["coordinates"]
         self.assertEqual(sent[0], [-96.8, 32.8])             # ORS wants [lng, lat]
 
@@ -74,3 +75,4 @@ class LocationTests(TestCase):
         get.return_value = resp
         lat, lng, label, calls = locations.resolve("233 S Wacker Dr, Chicago")
         self.assertEqual((lat, lng, calls), (41.9, -87.6, 1))
+        self.assertIn("api.heigit.org/pelias/v1/search", get.call_args.args[0])

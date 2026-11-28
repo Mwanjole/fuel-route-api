@@ -80,7 +80,7 @@ def geocode(text):
 
     try:
         resp = requests.get(
-            f"{settings.ORS_BASE_URL}/geocode/search",
+            settings.ORS_GEOCODE_URL,
             params={"text": text, "boundary.country": "USA", "size": 1},
             headers={"Authorization": settings.ORS_API_KEY} if settings.ORS_API_KEY else {},
             timeout=20,
